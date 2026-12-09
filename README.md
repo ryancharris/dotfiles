@@ -29,3 +29,4 @@ git clone https://github.com/ryancharris/dotfiles ~/dotfiles
 ## agents
 
 See `agents/AGENTS.md` for shared agent conventions.
+Personal agent skills live in [ryancharris/skills](https://github.com/ryancharris/skills).
