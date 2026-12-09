@@ -28,31 +28,7 @@ git clone https://github.com/ryancharris/dotfiles ~/dotfiles
 
 ## agents
 
-### commands
-
-Slash commands shared across agents (defined in `agents/commands/`, symlinked into each agent's config).
-
-<details>
-<summary><code>/commit</code></summary>
-Stage all changes and create a Conventional Commit, optionally pushing to remote
-</details>
-
-<details>
-<summary><code>/create-pr</code></summary>
-Push branch and open a GitHub PR, ready for review or as a draft
-</details>
-
-<details>
-<summary><code>/clipboard</code></summary>
-Copy the latest assistant response to the system clipboard
-</details>
-
-<details>
-<summary><code>/test-coverage</code></summary>
-Audit test coverage for all changes on the current branch
-</details>
-
-See `agents/AGENTS.md` for shared conventions (commits, PRs, code style).
+See `agents/AGENTS.md` for shared agent conventions.
 
 ### skills
 
