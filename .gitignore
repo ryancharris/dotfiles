@@ -3,3 +3,7 @@
 .claude/
 # Local-only skill: contains private data, never tracked
 /agents/skills/morning-coffee/
+# Optional Matt Pocock skill symlinks created by install.sh
+/agents/skills/grill-me
+/agents/skills/grilling
+/agents/skills/teach
