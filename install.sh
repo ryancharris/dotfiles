@@ -93,6 +93,28 @@ link "$DOTFILES/agents/antigravity/hooks.json"  "$HOME/.gemini/config/hooks.json
 link "$DOTFILES/agents/skills"                 "$HOME/.agents/skills"
 link "$DOTFILES/agents/skills"                 "$HOME/.claude/skills"
 link "$DOTFILES/agents/skills"                 "$HOME/.gemini/config/skills"
+
+# Optional third-party skills from github.com/mattpocock/skills, cloned to
+# ~/git/skills and linked into agents/skills so every agent above picks them up.
+# grilling is included because /grill-me only calls it.
+POCOCK_SKILLS_DIR="$HOME/git/skills"
+POCOCK_SKILLS=(grill-me grilling teach)
+if read -q "?Link Matt Pocock skills (${POCOCK_SKILLS[*]})? [y/N] "; then
+  echo
+  [[ -d "$POCOCK_SKILLS_DIR/.git" ]] || git clone https://github.com/mattpocock/skills.git "$POCOCK_SKILLS_DIR"
+  for skill in "${POCOCK_SKILLS[@]}"; do
+    # Upstream groups skills by category: skills/<category>/<name>
+    skill_src=("$POCOCK_SKILLS_DIR"/skills/*/"$skill"(N/))
+    if (( ${#skill_src} )); then
+      link "${skill_src[1]}" "$DOTFILES/agents/skills/$skill"
+    else
+      echo "warning: skill '$skill' not found in $POCOCK_SKILLS_DIR" >&2
+    fi
+  done
+else
+  echo
+fi
+
 # Codex reserves ~/.codex/skills/.system for its own bundled skills, so link
 # each skill individually instead of symlinking the whole directory over it.
 for skill_dir in "$DOTFILES"/agents/skills/*/; do
