@@ -29,8 +29,3 @@ git clone https://github.com/ryancharris/dotfiles ~/dotfiles
 ## agents
 
 See `agents/AGENTS.md` for shared agent conventions.
-
-### skills
-
-| Skill | Description |
-|-------|-------------|
