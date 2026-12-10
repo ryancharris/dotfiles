@@ -93,9 +93,9 @@ link "$DOTFILES/agents/skills"                 "$HOME/.claude/skills"
 link "$DOTFILES/agents/skills"                 "$HOME/.gemini/config/skills"
 
 # Optional third-party skills from github.com/mattpocock/skills, cloned to
-# ~/git/skills and linked into agents/skills so every agent above picks them up.
+# ~/git/mattpocock-skills and linked into agents/skills so every agent above picks them up.
 # grilling is included because /grill-me only calls it.
-POCOCK_SKILLS_DIR="$HOME/git/skills"
+POCOCK_SKILLS_DIR="$HOME/git/mattpocock-skills"
 POCOCK_SKILLS=(grill-me grilling teach)
 if read -q "?Link Matt Pocock skills (${POCOCK_SKILLS[*]})? [y/N] "; then
   echo
